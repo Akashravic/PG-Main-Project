@@ -1,0 +1,52 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+    <!-- Add Bootstrap form and table classes -->
+    <form id="form1" name="form1" method="post" action="/view_officer_search">
+        <div class="container mt-4">
+            <!-- Search section -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text" value="" name="n1" class="form-control" placeholder="Search by name " />
+                </div>
+                <div class="col-md-2">
+                    <input type="submit" value="Search" class="btn btn-primary w-100" />
+                </div>
+            </div>
+
+            <!-- Officer Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Post</th>
+                        <th>Phone</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.place }}<br>{{ i.pin }}</td>
+                        <td>{{ i.post }}</td>
+                        <td>{{ i.phone }}</td>
+                        <td><img src="{{ i.image.url }}" height="100" width="100" alt="Officer Image"></td>
+                        <td>
+                            <a href="/edit_officer/{{ i.id }}#b" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="/delete_officer/{{ i.LOGIN.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this officer?')">Delete</a>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Add officer link -->
+            <a href="/add_officer#b" class="btn btn-success mt-3">Add Officer</a>
+        </div>
+    </form>
+</body>
+{% endblock %}

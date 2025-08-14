@@ -1,0 +1,23 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+  <form id="form1" name="form1" method="post" action="/assign_work_post">
+    <div class="container mt-4">
+      <!-- Bootstrap styled table -->
+      <table class="table table-bordered">
+        <!-- Work Row -->
+        <tr>
+          <td class="align-middle">Work:</td>
+          <td><input type="text" name="textfield" class="form-control" required/></td>
+        </tr>
+        <!-- Submit Button Row -->
+        <tr>
+          <td colspan="2" class="text-center">
+            <button type="submit" class="btn btn-success">Assign</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </form>
+</body>
+{% endblock %}

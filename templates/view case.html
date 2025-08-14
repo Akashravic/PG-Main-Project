@@ -1,0 +1,42 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Submitted Cases</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>User</th>
+                    <th>Case Description</th>
+                    <th>File</th>
+                    <th>Type</th>
+                    <th>Risk Score</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in data %}
+                <tr>
+                    <td>{{ case.USER.name }}</td>
+                    <td>{{ case.case }}</td>
+                    <td>
+                        {% if case.file %}
+                            <a href="{{ case.file.url }}" target="_blank" class="btn btn-sm btn-primary">Download</a>
+                        {% else %}
+                            No File
+                        {% endif %}
+                    </td>
+                    <td>{{ case.type }}</td>
+                    <td>{{ case.riskscore }}</td>
+                    <td>{{ case.date }}</td>
+                    <td><a href="/view_officerscaseassidn/{{ case.id }}#b" class="btn btn-info btn-sm">Assign</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+{% endblock %}

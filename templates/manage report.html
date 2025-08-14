@@ -1,0 +1,35 @@
+{% extends 'officerindexsub.html' %}
+{% block body %}
+<body>
+    <form id="form1" name="form1" method="post" action="/manage_daily_report">
+        <div class="container mt-4">
+            <!-- Daily Reports Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Report</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.report }}</td>
+                        <td>{{ i.date }}</td>
+                        <td>
+                            <!-- Edit and Delete Links as Buttons -->
+                            <a href="/edit_daily_report/{{ i.id }}#a" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="/delete_daily_report/{{ i.id }}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Add Daily Report Link -->
+            <a href="/add_daily_report" class="btn btn-primary">Add Daily Report</a>
+        </div>
+    </form>
+</body>
+{% endblock %}

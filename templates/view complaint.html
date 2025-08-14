@@ -1,0 +1,38 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+    <form id="form1" name="form1" method="post" action="">
+        <div class="container mt-4">
+            <!-- Complaints Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Complaint</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Reply</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.complaint }}</td>
+                        <td>{{ i.USER.name }}</td>
+                        <td>{{ i.date }}</td>
+                        <td>
+                            {% if i.reply == 'pending' %}
+                            <div align="center">
+                                <a href="/send_reply/{{ i.id }}#a" class="btn btn-primary btn-sm">Reply</a>
+                            </div>
+                            {% else %}
+                            {{ i.reply }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</body>
+{% endblock %}

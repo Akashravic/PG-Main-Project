@@ -1,0 +1,21 @@
+{% extends 'officerindexsub.html' %}
+{% block body %}
+<body>
+  <form id="form1" name="form1" method="post" action="/edit_daily_report_post">
+    <div class="container mt-4">
+      <!-- Bootstrap styled table -->
+      <table class="table table-bordered">
+        <tr>
+          <td class="align-middle">Report:</td>
+          <td><input type="text" name="textfield" value="{{ data.report }}" class="form-control" required/></td>
+        </tr>
+        <tr>
+          <td colspan="2" class="text-center">
+            <button type="submit" class="btn btn-warning">Edit</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </form>
+</body>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+    <!-- Form for searching feedback -->
+    <form id="form1" name="form1" method="post" action="/view_feedback_search">
+        <div class="container mt-4">
+            <!-- Search section -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="date" value="" name="n4" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <input type="submit" name="search" class="btn btn-primary w-100" value="Search" />
+                </div>
+            </div>
+
+            <!-- Feedback Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Feedback</th>
+                        <th>Rating</th>
+                        <th>User</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.feedback }}</td>
+                        <td>{{ i.rating }}</td>
+                        <td>{{ i.USER.name }}</td>
+                        <td>{{ i.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</body>
+{% endblock %}

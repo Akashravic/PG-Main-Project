@@ -1,0 +1,52 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+  <form action="/edit_officer_post" method="post" enctype="multipart/form-data" name="form1" id="form1">
+    <div class="container mt-4">
+      <!-- Table with Bootstrap classes -->
+      <table class="table table-bordered">
+        <!-- Name Row -->
+        <tr>
+          <td class="align-middle">Name:</td>
+          <td><input type="text" name="textfield" value="{{ data.name }}" class="form-control" required pattern="[A-Z a-z.]{3,25}"/></td>
+        </tr>
+        <!-- Place Row -->
+        <tr>
+          <td class="align-middle">Place:</td>
+          <td><input type="text" name="textfield2" value="{{ data.place }}" class="form-control" required pattern="[A-Z a-z.]{3,25}"/></td>
+        </tr>
+        <!-- Phone Row -->
+        <tr>
+          <td class="align-middle">Phone:</td>
+          <td><input type="text" name="textfield3" value="{{ data.phone }}" class="form-control" required pattern="[6789][0-9]{9}"/></td>
+        </tr>
+        <!-- Pin Row -->
+        <tr>
+          <td class="align-middle">Pin:</td>
+          <td><input type="text" name="textfield4" value="{{ data.pin }}" class="form-control" required pattern="[0-9]{6}"/></td>
+        </tr>
+        <!-- Post Row -->
+        <tr>
+          <td class="align-middle">Post:</td>
+          <td><input type="text" name="textfield5" value="{{ data.post }}" class="form-control" required pattern="[A-Z a-z.]{3,25}"/></td>
+        </tr>
+        <!-- Image Row -->
+        <tr>
+          <td class="align-middle">Image:</td>
+          <td>
+            <img src="{{ data.image.url }}" height="100" width="100" class="mb-2" />
+            <br>
+            <input type="file" name="file" class="form-control-file" />
+          </td>
+        </tr>
+        <!-- Submit Button Row -->
+        <tr>
+          <td colspan="2" class="text-center">
+            <button type="submit" class="btn btn-primary">Edit</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </form>
+</body>
+{% endblock %}

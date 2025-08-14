@@ -1,0 +1,40 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+    <form id="form1" name="form1" method="post" action="/view_users_search">
+        <div class="container mt-4">
+            <!-- Search Section -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text" value="" name="n5" class="form-control" placeholder="Search by name or other criteria" />
+                </div>
+                <div class="col-md-2">
+                    <input type="submit" name="search" class="btn btn-primary w-100" value="Search" />
+                </div>
+            </div>
+
+            <!-- User Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.place }}<br>{{ i.pin }}</td>
+                        <td>{{ i.phone }}</td>
+                        <td><img src="{{ i.image.url }}" height="100" width="100" alt="User Image"></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</body>
+{% endblock %}

@@ -1,0 +1,129 @@
+{#{% extends 'officerindexsub.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#    <form id="form1" name="form1" method="post" action="">#}
+{#        <div class="container mt-4">#}
+{#            <!-- Work Table -->#}
+{#            <table class="table table-bordered table-striped">#}
+{#                <thead>#}
+{#                    <tr>#}
+{#                        <th>Case</th>#}
+{#                        <th>Date</th>#}
+{#                        <th>Status</th>#}
+{#                    </tr>#}
+{#                </thead>#}
+{#                <tbody>#}
+{#                    {% for i in data %}#}
+{#                    <tr>#}
+{#                        <td>{{ i.CASE.case }}</td> <!-- Accessing related case field -->#}
+{#                        <td>{{ i.date }}</td>#}
+{#                        <td>#}
+{#                            {% if i.status == "completed" %}#}
+{#                                {{ i.status }}#}
+{#                            {% else %}#}
+{#                            <div align="center">#}
+{#                                <a href="/update_status/{{ i.id }}" class="btn btn-warning btn-sm">UPDATE WHEN COMPLETED</a>#}
+{#                            </div>#}
+{#                            {% endif %}#}
+{#                        </td>#}
+{#                    </tr>#}
+{#                    {% endfor %}#}
+{#                </tbody>#}
+{#            </table>#}
+{#        </div>#}
+{#    </form>#}
+{#</body>#}
+{#{% endblock %}#}
+
+
+{#{% extends 'officerindexsub.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#    <form id="form1" name="form1" method="post" action="">#}
+{#        <div class="container mt-4">#}
+{#            <!-- Work Table -->#}
+{#            <table class="table table-bordered table-striped">#}
+{#                <thead>#}
+{#                    <tr>#}
+{#                        <th>Case</th>#}
+{#                        <th>Type</th>#}
+{#                        <th>Risk Score</th>#}
+{#                        <th>Date</th>#}
+{#                        <th>Status</th>#}
+{#                    </tr>#}
+{#                </thead>#}
+{#                <tbody>#}
+{#                    {% for i in data %}#}
+{#                    <tr>#}
+{#                        <td>{{ i.CASE.case }}</td>#}
+{#                        <td>{{ i.CASE.type }}</td>#}
+{#                        <td>{{ i.CASE.riskscore }}</td>#}
+{#                        <td>{{ i.date }}</td>#}
+{#                        <td>#}
+{#                            {% if i.status == "completed" %}#}
+{#                                {{ i.status }}#}
+{#                            {% else %}#}
+{#                            <div align="center">#}
+{#                                <a href="/update_status/{{ i.id }}" class="btn btn-warning btn-sm">UPDATE WHEN COMPLETED</a>#}
+{#                            </div>#}
+{#                            {% endif %}#}
+{#                        </td>#}
+{#                    </tr>#}
+{#                    {% endfor %}#}
+{#                </tbody>#}
+{#            </table>#}
+{#        </div>#}
+{#    </form>#}
+{#</body>#}
+{#{% endblock %}#}
+
+
+{% extends 'officerindexsub.html' %}
+{% block body %}
+<body>
+    <form id="form1" name="form1" method="post" action="">
+        <div class="container mt-4">
+            <!-- Work Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Case</th>
+                        <th>Type</th>
+                        <th>Risk Score</th>
+                        <th>Date</th>
+                        <th>File</th> <!-- New Column -->
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.CASE.case }}</td>
+                        <td>{{ i.CASE.type }}</td>
+                        <td>{{ i.CASE.riskscore }}</td>
+                        <td>{{ i.date }}</td>
+                        <td>
+                            {% if i.CASE.file %}
+                                <a href="{{ i.CASE.file.url }}" target="_blank">View File</a>
+                            {% else %}
+                                No File
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.status == "completed" %}
+                                {{ i.status }}
+                            {% else %}
+                            <div align="center">
+                                <a href="/update_status/{{ i.id }}" class="btn btn-warning btn-sm">UPDATE WHEN COMPLETED</a>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</body>
+{% endblock %}
+

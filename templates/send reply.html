@@ -1,0 +1,22 @@
+{% extends 'adminindexsub.html' %}
+{% block body %}
+<body>
+  <!-- Form starts -->
+  <form id="form1" name="form1" method="post" action="/send_reply_post">
+    <div class="container">
+      <table class="table table-bordered">
+        <tr>
+          <td class="align-middle">Reply:</td>
+          <td><input type="text" name="textfield" class="form-control" required/></td>
+        </tr>
+        <tr>
+          <td colspan="2" class="text-center">
+            <button type="submit" class="btn btn-primary">Send</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </form>
+  <!-- Form ends -->
+</body>
+{% endblock %}
